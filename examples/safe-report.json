@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "tested": 13,
+  "old_valid": 1,
+  "witness_count": 0,
+  "witnesses": [],
+  "conclusion": "no_witness_in_bounded_search"
+}

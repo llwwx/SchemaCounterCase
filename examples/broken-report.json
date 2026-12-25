@@ -1,0 +1,95 @@
+{
+  "pass": false,
+  "tested": 61,
+  "old_valid": 9,
+  "witness_count": 5,
+  "witnesses": [
+    {
+      "instance": {
+        "query": ""
+      },
+      "minimal_by_greedy_deletion": {
+        "query": ""
+      },
+      "minimal_keyword": "required",
+      "keyword": "required",
+      "schema_path": [
+        "required"
+      ],
+      "instance_path": []
+    },
+    {
+      "instance": {
+        "query": "",
+        "limit": 1
+      },
+      "minimal_by_greedy_deletion": {
+        "query": ""
+      },
+      "minimal_keyword": "required",
+      "keyword": "minimum",
+      "schema_path": [
+        "properties",
+        "limit",
+        "minimum"
+      ],
+      "instance_path": [
+        "limit"
+      ]
+    },
+    {
+      "instance": {
+        "query": "",
+        "limit": 1,
+        "__extra__": 1
+      },
+      "minimal_by_greedy_deletion": {
+        "query": ""
+      },
+      "minimal_keyword": "required",
+      "keyword": "minimum",
+      "schema_path": [
+        "properties",
+        "limit",
+        "minimum"
+      ],
+      "instance_path": [
+        "limit"
+      ]
+    },
+    {
+      "instance": {
+        "query": "x"
+      },
+      "minimal_by_greedy_deletion": {
+        "query": "x"
+      },
+      "minimal_keyword": "required",
+      "keyword": "required",
+      "schema_path": [
+        "required"
+      ],
+      "instance_path": []
+    },
+    {
+      "instance": {
+        "query": "x",
+        "limit": 1
+      },
+      "minimal_by_greedy_deletion": {
+        "query": "x"
+      },
+      "minimal_keyword": "required",
+      "keyword": "minimum",
+      "schema_path": [
+        "properties",
+        "limit",
+        "minimum"
+      ],
+      "instance_path": [
+        "limit"
+      ]
+    }
+  ],
+  "conclusion": "witness_found"
+}

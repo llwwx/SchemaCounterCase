@@ -1,0 +1,178 @@
+"""Bounded search for old-valid/new-invalid JSON Schema witnesses."""
+
+import json
+from jsonschema import Draft202012Validator
+
+
+def walk_refs(x):
+    if isinstance(x, dict):
+        if "$ref" in x or "$dynamicRef" in x:
+            raise ValueError("references are not supported")
+        for y in x.values():
+            walk_refs(y)
+    elif isinstance(x, list):
+        for y in x:
+            walk_refs(y)
+
+
+def choices(s, depth=0):
+    if not isinstance(s, dict) or depth > 3:
+        return [None, {}, [], 0, ""]
+    out = [None, True, False, 0, 1, -1, 0.5, "", "x", [], {}]
+    out += s.get("enum", []) + s.get("examples", [])
+    if "const" in s:
+        out.append(s["const"])
+    for k in ["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"]:
+        if k in s:
+            v = s[k]
+            out.extend([v - 1, v, v + 1, v - 0.5, v + 0.5])
+    for k in ["minLength", "maxLength"]:
+        v = s.get(k)
+        if isinstance(v, int) and v <= 4096:
+            out.extend("x" * n for n in {max(0, v - 1), v, v + 1})
+    props = s.get("properties", {})
+    if props and len(props) <= 30:
+        opts = {k: choices(t, depth + 1) for k, t in props.items()}
+
+        def first_valid(k):
+            v = Draft202012Validator(props[k])
+            return next((x for x in opts[k] if v.is_valid(x)), None)
+
+        req = {k: first_valid(k) for k in s.get("required", []) if k in props}
+        full = {k: first_valid(k) for k in props}
+        out.extend([req, full, {**full, "__extra__": 1}])
+        for k, vs in opts.items():
+            out.append({x: y for x, y in full.items() if x != k})
+            for v in vs[:100]:
+                out.extend([{**req, k: v}, {**full, k: v}])
+    if "items" in s and isinstance(s["items"], dict):
+        it = choices(s["items"], depth + 1)
+        for n in {
+            0,
+            1,
+            2,
+            min(100, s.get("minItems", 0)),
+            min(100, s.get("maxItems", 0) + 1),
+        }:
+            out.extend([v] * n for v in it[:15])
+    return out[:2000]
+
+
+def minimize(instance, old_validator, new_validator):
+    """Greedy deletion witness reduction; never invent a proof."""
+
+    def keeps(v):
+        return old_validator.is_valid(v) and not new_validator.is_valid(v)
+
+    value = instance
+    budget = 100
+    while budget > 0 and isinstance(value, (dict, list)):
+        candidates = (
+            ({k: v for k, v in value.items() if k != key} for key in value)
+            if isinstance(value, dict)
+            else (value[:i] + value[i + 1 :] for i in range(len(value)))
+        )
+        changed = False
+        for c in candidates:
+            if budget <= 0:
+                break
+            budget -= 1
+            if keeps(c):
+                value = c
+                changed = True
+                break
+        if not changed:
+            break
+    return value
+
+
+def audit(b):
+    old, new = b["old"], b["new"]
+    walk_refs(old)
+    walk_refs(new)
+    for s in (old, new):
+        try:
+            Draft202012Validator.check_schema(s)
+        except Exception as e:
+            raise ValueError("invalid Draft 2020-12 schema") from e
+    vo, vn = Draft202012Validator(old), Draft202012Validator(new)
+    supplied = b.get("candidates", [])
+    if not isinstance(supplied, list) or len(supplied) > 2000:
+        raise ValueError("candidates must be list <=2000")
+    seen = set()
+    w = []
+    witness_count = 0
+    tested = 0
+    old_valid = 0
+    for x in supplied + choices(old) + choices(new):
+        k = json.dumps(x, sort_keys=True, allow_nan=False)
+        if k in seen:
+            continue
+        seen.add(k)
+        tested += 1
+        if vo.is_valid(x):
+            old_valid += 1
+            error = next(vn.iter_errors(x), None)
+            if error is not None:
+                witness_count += 1
+                if len(w) >= 30:
+                    continue
+                reduced = minimize(x, vo, vn)
+                reduced_error = next(vn.iter_errors(reduced))
+                w.append(
+                    {
+                        "instance": x,
+                        "minimal_by_greedy_deletion": reduced,
+                        "minimal_keyword": reduced_error.validator,
+                        "keyword": error.validator,
+                        "schema_path": list(error.absolute_schema_path),
+                        "instance_path": list(error.absolute_path),
+                    }
+                )
+    return {
+        "pass": witness_count == 0,
+        "tested": tested,
+        "old_valid": old_valid,
+        "witness_count": witness_count,
+        "witnesses": w,
+        "conclusion": "witness_found" if w else "no_witness_in_bounded_search",
+    }
+
+
+def main(argv=None):
+    import argparse, json, sys
+    from pathlib import Path
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("bundle", type=Path)
+    a = p.parse_args(argv)
+    try:
+        if a.bundle.stat().st_size > 16_000_000:
+            raise ValueError("input exceeds 16 MB")
+        b = json.loads(
+            a.bundle.read_text(encoding="utf-8"),
+            parse_constant=lambda x: (_ for _ in ()).throw(
+                ValueError("nonfinite number")
+            ),
+        )
+        r = audit(b)
+        print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
+        return 0 if r["pass"] else 1
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OSError,
+        ImportError,
+        OverflowError,
+        AttributeError,
+        IndexError,
+        ArithmeticError,
+        RecursionError,
+    ) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

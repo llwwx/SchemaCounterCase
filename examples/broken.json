@@ -1,0 +1,33 @@
+{
+  "old": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "required": [
+      "query"
+    ]
+  },
+  "new": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 2
+      }
+    },
+    "required": [
+      "query",
+      "limit"
+    ]
+  }
+}
