@@ -1,6 +1,8 @@
 import unittest
+
 from jsonschema import Draft202012Validator as V
-from schemacountercase import minimize, audit
+
+from schemacountercase import audit, minimize
 
 
 class V02(unittest.TestCase):

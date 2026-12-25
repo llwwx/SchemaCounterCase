@@ -1,6 +1,7 @@
 """Bounded search for old-valid/new-invalid JSON Schema witnesses."""
 
 import json
+
 from jsonschema import Draft202012Validator
 
 
@@ -86,7 +87,40 @@ def minimize(instance, old_validator, new_validator):
     return value
 
 
+def _unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _finite_number(token):
+    import math
+
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON number")
+    return value
+
+
+def _read_json(text):
+    import json
+
+    return json.loads(
+        text,
+        object_pairs_hook=_unique_object,
+        parse_constant=_finite_number,
+        parse_float=_finite_number,
+    )
+
+
 def audit(b):
+    if not isinstance(b, dict):
+        raise ValueError("JSON object required")
+    if not {"old", "new"} <= b.keys():
+        raise ValueError("old and new schemas required")
     old, new = b["old"], b["new"]
     walk_refs(old)
     walk_refs(new)
@@ -139,24 +173,34 @@ def audit(b):
     }
 
 
+__version__ = "0.2.1"
+
+
 def main(argv=None):
-    import argparse, json, sys
+    import argparse
+    import json
+    import sys
     from pathlib import Path
 
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=f"schemacountercase {__version__}")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
+    output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
     p.add_argument("bundle", type=Path)
     a = p.parse_args(argv)
     try:
         if a.bundle.stat().st_size > 16_000_000:
             raise ValueError("input exceeds 16 MB")
-        b = json.loads(
-            a.bundle.read_text(encoding="utf-8"),
-            parse_constant=lambda x: (_ for _ in ()).throw(
-                ValueError("nonfinite number")
-            ),
-        )
+        b = _read_json(a.bundle.read_text(encoding="utf-8"))
         r = audit(b)
-        print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
+        if a.summary:
+            verdict = "PASS" if r["pass"] else "REVIEW"
+            print(
+                f"{verdict}  tested={r['tested']}  old_valid={r['old_valid']}  witnesses={r['witness_count']}"
+            )
+        else:
+            print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
         return 0 if r["pass"] else 1
     except (
         ValueError,

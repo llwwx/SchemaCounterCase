@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+<title id="title">SchemaCounterCase · Tool contracts  /  JSON Schema</title>
+<desc id="desc">Show a request that breaks after a schema edit.</desc>
+<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#a8c4ff" stop-opacity=".11"/><stop offset="1" stop-color="#a8c4ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#base)" stroke="none"/>
+<rect x="330" y="0" width="630" height="280" rx="18" fill="url(#a)" stroke="none"/>
+<g xml:space="preserve">
+<g transform="translate(43 39)">
+<path d="M7 2H3v6l-2 2 2 2v6h4M13 2h4v6l2 2-2 2v6h-4" fill="none" stroke="#a8c4ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="79" y="56" text-anchor="start" fill="#a8c4ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="680">TOOL CONTRACTS  /  JSON SCHEMA</text>
+<text x="40" y="126" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="45.0" font-weight="750">SchemaCounterCase</text>
+<text x="42" y="166" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="19.2" font-weight="500">Show a request that breaks after a schema edit.</text>
+<rect x="42" y="207" width="124" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="104.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">Draft 2020-12</text>
+<rect x="176" y="207" width="97" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="224.5" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">Witnesses</text>
+<rect x="283" y="207" width="98" height="32" rx="8" fill="#152843" stroke="#28425e"/>
+<text x="332.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">Reduction</text>
+<rect x="553" y="27" width="380" height="226" rx="13" fill="#112239" stroke="#28425e"/>
+<circle cx="581" cy="57" r="5" fill="#a8c4ff"/>
+<text x="597" y="63" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="620">Tightened contract</text>
+<path d="M578 81h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="145" text-anchor="start" fill="#a8c4ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="51" font-weight="700">5</text>
+<text x="580" y="175" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="500">witnesses</text>
+<path d="M578 193h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="229" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">61 tested</text>
+<text x="908" y="229" text-anchor="end" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">9 old-valid</text>
+</g>
+</svg>

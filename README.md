@@ -1,34 +1,138 @@
-# SchemaCounterCase
+<p align="center">
+  <img src="assets/banner.svg" alt="SchemaCounterCase · Tool contracts  /  JSON Schema" width="960">
+</p>
 
-![Actual positive/negative fixture demo](assets/demo.png)
+<h1 align="center">SchemaCounterCase</h1>
 
-**Find executable counterexamples to tool JSON Schema compatibility.**
+<p align="center"><strong>Show a request that breaks after a schema edit.</strong></p>
 
-## Why
-A schema diff may say a tool contract narrowed; a concrete JSON value that passes the old schema but fails the new one is stronger evidence. The tool validates each candidate with Draft 2020-12 and reports only actual witnesses.
+<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="630"></p>
 
-```sh
-python schemacountercase.py examples/broken.json
-python schemacountercase.py examples/safe.json
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+
+## Why SchemaCounterCase?
+
+The new schema requires `limit` and raises its minimum from 1 to 2. A previously valid query with no limit now fails. The fixture produces 5 distinct counterexamples among 61 tested values.
+
+- A defaulted field becomes mandatory in a new tool version.
+- A numeric bound excludes requests from an older client.
+- A complex failing request contains many unrelated fields that distract from the incompatible change.
+
+![A query without a limit](assets/concept.svg)
+
+## Quick start
+
+From the repository root, use Python 3.10+ · `jsonschema>=4.18`.
+
+```bash
+python -m pip install .
+schemacountercase examples/safe.json --summary
+python -m schemacountercase examples/safe.json --json
 ```
-Exit 1 = observed old-valid/new-invalid witness; exit 0 = no witness in bounded search, **not** proof of compatibility; 2 = input/schema error. Inputs: old, new, optional candidates (array). Remote/local references are rejected, no network fetching. Candidate synthesis uses enums, constants, boundary values, strings, shallow object/property substitutions and explicitly supplied examples. Complex combinators and deep recursive structures need user-provided witnesses. Related: [Sentry JSON Schema Diff](https://github.com/getsentry/json-schema-diff).
 
-中文：不是仅看 Schema 字段不同，而是构造真实反例交给标准验证器，证明旧版允许、新版拒绝。未找到反例不能证明完全兼容。
+To exercise a deliberate failure directly from the checkout, run the next command. Exit `1` is expected. Omit `--summary` for the full JSON report.
 
-## Development
+```bash
+python schemacountercase.py examples/broken.json --summary
+```
 
-Run `python -m unittest discover -s tests -v` from this directory. Install from this checkout with `python -m pip install .` to use `schemacountercase`. Not a published registry package. License: 0BSD.
+![Recorded CLI output and exit codes for SchemaCounterCase](assets/demo.svg)
 
-## Release example
+[Passing report](examples/safe-report.json) · [Failing report](examples/broken-report.json) · [Original plot](assets/demo.png). Both controls use synthetic data.
 
-Actual CLI output is saved in `examples/safe-report.json` and `examples/broken-report.json`. The demos deliberately exercise positive and negative cases; these are synthetic fixtures, not performance benchmarks. Both exit codes are tested.
+## Integration
 
-GitHub Actions builds the sdist and wheel on Linux, macOS and Windows (Python 3.11/3.12), installs the wheel and verifies the console entry point outside the source tree. Hosted CI has not run yet. For a local release check, use a fresh virtual environment: install `build`, run `python -m build`, then `python tools/check_release.py --install` and the tests from the repository root.
+The checker tests supplied values first, then generates enum members, constants, boundary values and shallow objects and arrays. It deduplicates values by serialized JSON. For each recorded witness it attempts up to 100 top-level deletions while preserving old-valid and new-invalid behavior.
 
-## v0.2.0 improvements
+```python
+from schemacountercase import audit
 
-Every reported witness now includes a greedily reduced object/array witness (at most 100 deletion checks), validated against both schemas after each reduction. Not a globally minimal witness. 自动缩减反例并保持旧合约通过、新合约失败。
+report = audit(
+    {
+        "old": {"type": "integer", "minimum": 1},
+        "new": {"type": "integer", "minimum": 2},
+        "candidates": [1],
+    }
+)
+assert report["witnesses"][0]["instance"] == 1
+```
 
-### Regenerate the demonstration graphic
+After installing the project in CI, add this step. Replace the control with your own input when auditing a real run.
 
-`python -m pip install matplotlib` then `python assets/render_demo.py`. The included PNG and editable SVG come from the saved local fixture reports, not invented benchmarks.
+```yaml
+- name: Check SchemaCounterCase control
+  run: python -m schemacountercase examples/safe.json --summary
+```
+
+## Data contract
+
+| Field | Contract |
+|---|---|
+| `old, new` | Draft 2020-12 schemas. `$ref` and `$dynamicRef` are rejected throughout. |
+| `candidates` | Optional list of at most 2,000 JSON values. Add real, non-sensitive requests here. |
+| `tested, old_valid, witness_count` | Unique candidates, those valid under the old schema, and those rejected by the new one among them. |
+| `witnesses` | Up to 30 examples. Inspect `keyword`, `schema_path`, `instance_path` and `minimal_by_greedy_deletion`. |
+
+First `witnesses` record from the failing report
+
+```json
+{
+  "instance": {
+    "query": ""
+  },
+  "minimal_by_greedy_deletion": {
+    "query": ""
+  },
+  "minimal_keyword": "required",
+  "keyword": "required",
+  "schema_path": [
+    "required"
+  ],
+  "instance_path": []
+}
+```
+
+## CLI reference
+
+| Argument | Behavior |
+|---|---|
+| `bundle` | UTF-8 JSON file up to 16,000,000 bytes. Rejects duplicate keys and nonfinite numbers. |
+| `--summary` | Print a one-line verdict and counts. |
+| `--json` | Print the full report. This is the default. |
+| `--version` | Show the release version. |
+| `-h, --help` | List options and usage. |
+
+| Exit | Meaning |
+|---|---|
+| `0` | No witness among the tested candidates, or information requested. |
+| `1` | A valid run produced findings. |
+| `2` | Invalid arguments, data or input file. |
+
+## Scope and limits
+
+A clean run only covers the tested values. Deep combinations may need explicit candidates. Greedy deletion can change the failing keyword and gives no global minimality guarantee.
+
+[Sentry JSON Schema Diff](https://github.com/getsentry/json-schema-diff)
+
+## Development and verification
+
+Use a fresh environment and a clean `dist/` directory. [CI](.github/workflows/ci.yml) covers Python 3.11 and 3.12 on Linux, Windows and macOS.
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python tools/check_release.py --install
+python -m unittest discover -s tests -v
+```
+
+The [release check](tools/check_release.py) runs the installed command from a temporary directory. To regenerate the original plot separately, install `matplotlib` and run `python assets/render_demo.py`. This writes `demo.png` and `fixture-chart.svg` under `assets/`.
+
+[Changelog](CHANGELOG.md) · [GitHub Actions](https://github.com/llwwx/SchemaCounterCase/actions/workflows/ci.yml)
+
+## License
+
+[0BSD](LICENSE)

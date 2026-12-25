@@ -1,5 +1,7 @@
-import unittest, json
+import json
+import unittest
 from pathlib import Path
+
 from schemacountercase import audit
 
 
@@ -10,9 +12,7 @@ class Test(unittest.TestCase):
         )
 
     def test_safe(self):
-        self.assertTrue(
-            audit({"old": {"enum": ["a"]}, "new": {"enum": ["a", "b"]}})["pass"]
-        )
+        self.assertTrue(audit({"old": {"enum": ["a"]}, "new": {"enum": ["a", "b"]}})["pass"])
 
     def test_numeric(self):
         self.assertEqual(
