@@ -86,7 +86,7 @@ python schemacountercase.py examples/nested.json --deep-minimize
 
 [记录的请求](examples/nested.json) 可以缩减到 `{"request":{"limit":1}}`，仍违反同一条 `minimum` 规则。使用 `audit(bundle, deep_minimize=True)` 保留首个错误的关键字和模式路径，尝试删除最多 16 层嵌套中的内容。每个反例的所有层合计最多尝试 100 次。默认只删减顶层成员。
 
-生成候选时，`anyOf`、`oneOf`、`allOf` 分别最多取前 16 个分支，每个分支最多取 64 个候选，每份模式合计最多生成 2,000 个候选。每个候选都需通过两份完整模式的核验。
+生成候选时，`anyOf`、`oneOf`、`allOf` 分别最多取前 16 个分支，每个分支最多取 64 个候选，每份模式合计最多生成 2,000 个候选。每个去重后的候选先用完整旧版模式验证。仅将旧版接受的候选交给完整新版模式验证，此时被拒绝的就是反例。
 
 ## 输入与输出
 

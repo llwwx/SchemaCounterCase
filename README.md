@@ -86,7 +86,7 @@ python schemacountercase.py examples/nested.json --deep-minimize
 
 The [captured request](examples/nested.json) reduces to `{"request":{"limit":1}}`. The reduced request still violates the same `minimum` rule. Use `audit(bundle, deep_minimize=True)` to keep the first error’s keyword and schema path while trying deletions through 16 nested levels. All levels share 100 attempts per witness. Ordinary reduction is top-level only.
 
-Candidate generation explores up to 16 branches of each `anyOf`, `oneOf` and `allOf`, taking up to 64 candidates from each within the overall cap of 2,000 per schema. Every candidate is checked against both complete schemas.
+Candidate generation explores up to 16 branches of each `anyOf`, `oneOf` and `allOf`, taking up to 64 candidates from each within the overall cap of 2,000 per schema. The checker first validates each unique candidate against the complete old schema. Only those accepted by the old schema are tested against the complete new schema. A rejection at that point is a counterexample.
 
 ## Data contract
 
