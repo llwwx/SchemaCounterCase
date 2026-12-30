@@ -1,36 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
-<title id="title">SchemaCounterCase · 省略 limit 的查询</title>
-<desc id="desc">旧版约束 / required = [&quot;query&quot;] / {&quot;query&quot;: &quot;&quot;} / 通过 / 新版约束 / required = [&quot;query&quot;, &quot;limit&quot;] / {&quot;query&quot;: &quot;&quot;} / keyword = required</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#a8c4ff" stop-opacity=".11"/><stop offset="1" stop-color="#a8c4ff" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+<title id="title">缺少必填字段</title>
+<desc id="desc">缺少必填字段</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">省略 limit 的查询</text>
-<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">旧版约束</text>
-<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">required = ["query"]</text>
-<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">{"query": ""}</text>
-<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">通过</text>
-<rect x="53" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="110.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">query</text>
-<path d="M173 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="184" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="241.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">valid</text>
-<path d="M304 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="316" y="168" width="115" height="39" rx="7" fill="#68e9c0" stroke="none"/>
-<text x="373.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">pass</text>
-<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">新版约束</text>
-<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">required = ["query", "limit"]</text>
-<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">{"query": ""}</text>
-<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">keyword = required</text>
-<rect x="514" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="571.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">query</text>
-<path d="M634 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="645" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="702.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">limit</text>
-<path d="M765 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="777" y="168" width="115" height="39" rx="7" fill="#ffae86" stroke="none"/>
-<text x="834.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">required</text>
+<rect x="0" y="0" width="960" height="340" rx="0" fill="#f6f9fd"/>
+<text x="30" y="48" font-size="29" fill="#152332" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">旧客户端还能发送这个请求吗？</text>
+<rect x="32" y="78" width="323" height="224" rx="9" fill="#0d1725"/>
+<text x="55" y="115" font-size="15" fill="#8ef2ac" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start" letter-spacing="1.8">请求</text>
+<text x="56" y="167" font-size="24" fill="#ffffff" font-weight="550" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">{</text>
+<text x="56" y="206" font-size="24" fill="#ffffff" font-weight="550" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">  "query": ""</text>
+<text x="56" y="245" font-size="24" fill="#ffffff" font-weight="550" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">}</text>
+<line x1="369" y1="196" x2="407" y2="196" stroke="#556579" stroke-width="2"/>
+<polygon points="407,196 398.322,200.969 398.322,191.031" fill="#556579"/>
+<text x="426" y="95" font-size="15" fill="#556579" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">约束</text>
+<text x="633" y="95" font-size="15" fill="#556579" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">旧版</text>
+<text x="838" y="95" font-size="15" fill="#556579" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">新版</text>
+<line x1="426" y1="111" x2="929" y2="111" stroke="#ccd6e2" stroke-width="1"/>
+<text x="426" y="145" font-size="17" fill="#152332" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">required</text>
+<text x="633" y="145" font-size="18" fill="#206944" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">query</text>
+<text x="783" y="145" font-size="18" fill="#ad2236" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">query, limit</text>
+<line x1="426" y1="175" x2="929" y2="175" stroke="#ccd6e2" stroke-width="1"/>
+<text x="426" y="209" font-size="17" fill="#152332" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">limit.minimum</text>
+<text x="633" y="209" font-size="18" fill="#206944" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">1</text>
+<text x="783" y="209" font-size="18" fill="#ad2236" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">2</text>
+<line x1="426" y1="239" x2="929" y2="239" stroke="#ccd6e2" stroke-width="1"/>
+<text x="426" y="273" font-size="17" fill="#152332" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">结果</text>
+<text x="633" y="273" font-size="18" fill="#206944" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">通过</text>
+<text x="783" y="273" font-size="18" fill="#ad2236" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">缺少 limit</text>
 </g>
 </svg>

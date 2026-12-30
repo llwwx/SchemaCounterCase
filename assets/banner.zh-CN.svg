@@ -1,30 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
-<title id="title">SchemaCounterCase · 工具契约  /  JSON Schema</title>
-<desc id="desc">找出更新 Schema 后无法通过的请求。</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#a8c4ff" stop-opacity=".11"/><stop offset="1" stop-color="#a8c4ff" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="280" rx="18" fill="url(#a)" stroke="none"/>
+<title id="title">一条分支消失了</title>
+<desc id="desc">一条分支消失了</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<g transform="translate(43 39)">
-<path d="M7 2H3v6l-2 2 2 2v6h4M13 2h4v6l2 2-2 2v6h-4" fill="none" stroke="#a8c4ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#0d1725"/>
+<g opacity="0.82">
+<line x1="0" y1="0" x2="0" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="32" y1="0" x2="32" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="64" y1="0" x2="64" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="96" y1="0" x2="96" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="128" y1="0" x2="128" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="160" y1="0" x2="160" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="192" y1="0" x2="192" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="224" y1="0" x2="224" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="256" y1="0" x2="256" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="288" y1="0" x2="288" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="320" y1="0" x2="320" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="352" y1="0" x2="352" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="384" y1="0" x2="384" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="416" y1="0" x2="416" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="448" y1="0" x2="448" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="480" y1="0" x2="480" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="512" y1="0" x2="512" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="544" y1="0" x2="544" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="576" y1="0" x2="576" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="608" y1="0" x2="608" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="640" y1="0" x2="640" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="672" y1="0" x2="672" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="704" y1="0" x2="704" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="736" y1="0" x2="736" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="768" y1="0" x2="768" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="800" y1="0" x2="800" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="832" y1="0" x2="832" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="864" y1="0" x2="864" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="896" y1="0" x2="896" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="928" y1="0" x2="928" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="960" y1="0" x2="960" y2="280" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="0" x2="960" y2="0" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="32" x2="960" y2="32" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="64" x2="960" y2="64" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="96" x2="960" y2="96" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="128" x2="960" y2="128" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="160" x2="960" y2="160" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="192" x2="960" y2="192" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="224" x2="960" y2="224" stroke="#1f3045" stroke-width="1"/>
+<line x1="0" y1="256" x2="960" y2="256" stroke="#1f3045" stroke-width="1"/>
 </g>
-<text x="79" y="56" text-anchor="start" fill="#a8c4ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="680">工具契约  /  JSON SCHEMA</text>
-<text x="40" y="126" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="45.0" font-weight="750">SchemaCounterCase</text>
-<text x="42" y="166" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="20" font-weight="500">找出更新 Schema 后无法通过的请求。</text>
-<rect x="42" y="207" width="124" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="104.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">Draft 2020-12</text>
-<rect x="176" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="218.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">反例</text>
-<rect x="270" y="207" width="84" height="32" rx="8" fill="#152843" stroke="#28425e"/>
-<text x="312.0" y="228" text-anchor="middle" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="14" font-weight="600">反例缩减</text>
-<rect x="553" y="27" width="380" height="226" rx="13" fill="#112239" stroke="#28425e"/>
-<circle cx="581" cy="57" r="5" fill="#a8c4ff"/>
-<text x="597" y="63" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="620">约束收紧</text>
-<path d="M578 81h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="578" y="145" text-anchor="start" fill="#a8c4ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="51" font-weight="700">5</text>
-<text x="580" y="175" text-anchor="start" fill="#adc0d5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="17" font-weight="500">个反例</text>
-<path d="M578 193h330" fill="none" stroke="#28425e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="580" y="229" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">测试 61 个</text>
-<text x="908" y="229" text-anchor="end" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="15" font-weight="500">旧版通过 9 个</text>
+<text x="32" y="52" font-size="36" fill="#ffffff" font-weight="650" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">哪个请求会失效？</text>
+<text x="925" y="50" font-size="17" fill="#b5cee6" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">旧版  →  新版</text>
+<rect x="35" y="112" width="186" height="94" rx="7" fill="#0d1725" stroke="#667f9b" stroke-width="1.3"/>
+<text x="128" y="151" font-size="26" fill="#ffffff" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">anyOf</text>
+<text x="128" y="181" font-size="16" fill="#c0d0e2" font-weight="550" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">2 个分支</text>
+<path d="M221 159 H268 Q285 159 285 122 V110 H340" fill="none" stroke="#8ef2ac" stroke-width="2.5"/>
+<rect x="340" y="83" width="225" height="54" rx="8" fill="#0d1725" stroke="#8ef2ac" stroke-width="1.8"/>
+<text x="452" y="119" font-size="24" fill="#8ef2ac" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">"keep"</text>
+<line x1="565" y1="110" x2="670" y2="110" stroke="#8ef2ac" stroke-width="2.5"/>
+<circle cx="681" cy="110" r="14" fill="#8ef2ac"/>
+<path d="M674 110 l5 6 l10 -12" fill="none" stroke="#152332" stroke-width="2.5"/>
+<text x="722" y="117" font-size="22" fill="#8ef2ac" font-weight="660" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">新版接受</text>
+<path d="M221 159 H268 Q285 159 285 200 V212 H340" fill="none" stroke="#ff9b90" stroke-width="2.5"/>
+<rect x="340" y="185" width="225" height="54" rx="8" fill="#0d1725" stroke="#ff9b90" stroke-width="1.8"/>
+<text x="452" y="221" font-size="24" fill="#ff9b90" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">"retired"</text>
+<line x1="565" y1="212" x2="670" y2="212" stroke="#ff9b90" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="681" cy="212" r="14" fill="#ad2236"/>
+<path d="M675 206 l12 12 M675 218 l12 -12" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+<text x="722" y="219" font-size="22" fill="#ff9b90" font-weight="660" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">新版拒绝</text>
 </g>
 </svg>

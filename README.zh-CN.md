@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.zh-CN.svg" alt="SchemaCounterCase · 工具契约  /  JSON Schema" width="960">
-</p>
-
 <h1 align="center">SchemaCounterCase</h1>
-
-<p align="center"><strong>找出更新 Schema 后无法通过的请求。</strong></p>
-
-<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 1 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="538"></p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
 
-[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+<p align="center"><img src="assets/banner.zh-CN.svg" alt="旧版接受两个值，新枚举只允许 keep。" width="960"></p>
 
-**一分钟复现，需安装 `jsonschema`** · 旧客户端发送的 `"retired"` 曾满足 `anyOf` 的一个分支。[新版接口](examples/removed-branch.json) 删除了这一分支。运行命令，找出可回放的失败请求。
+<p align="center"><strong>用旧客户端的请求检验新版 JSON Schema。</strong></p>
+
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 1 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="531"></p>
+
+**一分钟找出反例**  ·  [两份契约](examples/removed-branch.json) 中，旧客户端可以发送 `"retired"` 或 `"keep"`。安装 `jsonschema` 后在仓库根目录运行有界搜索。
 
 ```bash
 python schemacountercase.py examples/removed-branch.json --summary
@@ -22,7 +18,9 @@ python schemacountercase.py examples/removed-branch.json --summary
 REVIEW  tested=13  old_valid=2  witnesses=1
 ```
 
-退出码 `1` 表示找到了具体反例。有限搜索没有找到反例也不能证明兼容。
+退出码为 `1`。去掉 `--summary` 可查看被拒绝的实例 `"retired"`。一个反例就能说明存在不兼容，未找到反例不能证明兼容。
+
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
 ## 为什么使用 SchemaCounterCase
 
@@ -32,7 +30,7 @@ REVIEW  tested=13  old_valid=2  witnesses=1
 - 数值边界收紧，旧客户端的一部分请求不再合法。
 - 失败请求中还有大量无关字段，妨碍定位真正的不兼容点。
 
-![省略 limit 的查询](assets/concept.zh-CN.svg)
+![旧约束允许空查询，新约束还要求 limit。](assets/concept.zh-CN.svg)
 
 ## 快速开始
 
@@ -50,7 +48,7 @@ python -m schemacountercase examples/safe.json --json
 python schemacountercase.py examples/broken.json --summary
 ```
 
-![实测命令行输出与退出码 · SchemaCounterCase](assets/demo.zh-CN.svg)
+![放宽枚举未找到反例，新增必填项找到五个，移除分支找到一个。](assets/demo.zh-CN.svg)
 
 [通过报告](examples/safe-report.json) · [失败报告](examples/broken-report.json) · [原始图表](assets/demo.png)。对照案例使用合成数据。
 

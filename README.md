@@ -1,18 +1,14 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="SchemaCounterCase · Tool contracts  /  JSON Schema" width="960">
-</p>
-
 <h1 align="center">SchemaCounterCase</h1>
-
-<p align="center"><strong>Show a request that breaks after a schema edit.</strong></p>
-
-<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="630"></p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+<p align="center"><img src="assets/banner.svg" alt="The old anyOf accepts both values. The new enum only allows keep." width="960"></p>
 
-**One minute with `jsonschema` installed** · An older client sends `"retired"`, a valid `anyOf` branch removed from the [new contract](examples/removed-branch.json). Find a request you can replay.
+<p align="center"><strong>Replay an old client request against a new JSON Schema.</strong></p>
+
+<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 1 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="635"></p>
+
+**Find a counterexample**  ·  In the [contract pair](examples/removed-branch.json), an old client can send `"retired"` or `"keep"`. Run the bounded search from the checkout with `jsonschema` installed.
 
 ```bash
 python schemacountercase.py examples/removed-branch.json --summary
@@ -22,7 +18,9 @@ python schemacountercase.py examples/removed-branch.json --summary
 REVIEW  tested=13  old_valid=2  witnesses=1
 ```
 
-Exit `1` identifies a concrete break. A clean bounded search cannot prove compatibility.
+Exit `1`. Omit `--summary` to get the rejected instance `"retired"`. A witness demonstrates a break. A search with no witnesses cannot prove compatibility.
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
 ## Why SchemaCounterCase?
 
@@ -32,7 +30,7 @@ The new schema requires `limit` and raises its minimum from 1 to 2. A previously
 - A numeric bound excludes requests from an older client.
 - A complex failing request contains many unrelated fields that distract from the incompatible change.
 
-![A query without a limit](assets/concept.svg)
+![An empty query still satisfies the old schema. The new schema also requires limit.](assets/concept.svg)
 
 ## Quick start
 
@@ -50,7 +48,7 @@ To exercise a deliberate failure directly from the checkout, run the next comman
 python schemacountercase.py examples/broken.json --summary
 ```
 
-![Recorded CLI output and exit codes for SchemaCounterCase](assets/demo.svg)
+![Widening an enum finds no break. Adding a required field finds five. Removing a branch finds one.](assets/demo.svg)
 
 [Passing report](examples/safe-report.json) · [Failing report](examples/broken-report.json) · [Original plot](assets/demo.png). Both controls use synthetic data.
 
