@@ -12,6 +12,18 @@
 
 [Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
+**One minute with `jsonschema` installed** · An older client sends `"retired"`, a valid `anyOf` branch removed from the [new contract](examples/removed-branch.json). Find a request you can replay.
+
+```bash
+python schemacountercase.py examples/removed-branch.json --summary
+```
+
+```text
+REVIEW  tested=13  old_valid=2  witnesses=1
+```
+
+Exit `1` identifies a concrete break. A clean bounded search cannot prove compatibility.
+
 ## Why SchemaCounterCase?
 
 The new schema requires `limit` and raises its minimum from 1 to 2. A previously valid query with no limit now fails. The fixture produces 5 distinct counterexamples among 61 tested values.
@@ -66,6 +78,16 @@ After installing the project in CI, add this step. Replace the control with your
   run: python -m schemacountercase examples/safe.json --summary
 ```
 
+### Isolate the nested rule
+
+```bash
+python schemacountercase.py examples/nested.json --deep-minimize
+```
+
+The [captured request](examples/nested.json) reduces to `{"request":{"limit":1}}`. The reduced request still violates the same `minimum` rule. Use `audit(bundle, deep_minimize=True)` to keep the first error’s keyword and schema path while trying deletions through 16 nested levels. All levels share 100 attempts per witness. Ordinary reduction is top-level only.
+
+Candidate generation explores up to 16 branches of each `anyOf`, `oneOf` and `allOf`, taking up to 64 candidates from each within the overall cap of 2,000 per schema. Every candidate is checked against both complete schemas.
+
 ## Data contract
 
 | Field | Contract |
@@ -99,6 +121,7 @@ First `witnesses` record from the failing report
 | Argument | Behavior |
 |---|---|
 | `bundle` | UTF-8 JSON file up to 16,000,000 bytes. Rejects duplicate keys and nonfinite numbers. |
+| `--deep-minimize` | Try nested deletions without switching the first failing schema rule. |
 | `--summary` | Print a one-line verdict and counts. |
 | `--json` | Print the full report. This is the default. |
 | `--version` | Show the release version. |

@@ -1,0 +1,17 @@
+{
+  "old": {
+    "anyOf": [
+      {
+        "const": "retired"
+      },
+      {
+        "const": "keep"
+      }
+    ]
+  },
+  "new": {
+    "enum": [
+      "keep"
+    ]
+  }
+}

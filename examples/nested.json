@@ -1,0 +1,31 @@
+{
+  "old": {
+    "type": "object",
+    "required": [
+      "request"
+    ]
+  },
+  "new": {
+    "properties": {
+      "request": {
+        "properties": {
+          "limit": {
+            "minimum": 2
+          }
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "note": "remove",
+      "request": {
+        "limit": 1,
+        "trace": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

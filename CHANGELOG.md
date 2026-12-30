@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Search branches of anyOf, oneOf and allOf. Use --deep-minimize to reduce nested witnesses while preserving the first failing keyword and schema path.
+
+
 ## 0.2.1
 
 - Pin verified GitHub Actions revisions and standard runner labels.

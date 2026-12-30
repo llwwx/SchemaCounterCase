@@ -12,6 +12,18 @@
 
 [快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
+**一分钟复现，需安装 `jsonschema`** · 旧客户端发送的 `"retired"` 曾满足 `anyOf` 的一个分支。[新版接口](examples/removed-branch.json) 删除了这一分支。运行命令，找出可回放的失败请求。
+
+```bash
+python schemacountercase.py examples/removed-branch.json --summary
+```
+
+```text
+REVIEW  tested=13  old_valid=2  witnesses=1
+```
+
+退出码 `1` 表示找到了具体反例。有限搜索没有找到反例也不能证明兼容。
+
 ## 为什么使用 SchemaCounterCase
 
 新约束要求必填 `limit`，同时把最小值从 1 提到 2。原来允许省略上限的查询会失败。示例在测试的 61 个值中找到 5 个不同反例。
@@ -66,6 +78,16 @@ assert report["witnesses"][0]["instance"] == 1
   run: python -m schemacountercase examples/safe.json --summary
 ```
 
+### 定位嵌套规则
+
+```bash
+python schemacountercase.py examples/nested.json --deep-minimize
+```
+
+[记录的请求](examples/nested.json) 可以缩减到 `{"request":{"limit":1}}`，仍违反同一条 `minimum` 规则。使用 `audit(bundle, deep_minimize=True)` 保留首个错误的关键字和模式路径，尝试删除最多 16 层嵌套中的内容。每个反例的所有层合计最多尝试 100 次。默认只删减顶层成员。
+
+生成候选时，`anyOf`、`oneOf`、`allOf` 分别最多取前 16 个分支，每个分支最多取 64 个候选，每份模式合计最多生成 2,000 个候选。每个候选都需通过两份完整模式的核验。
+
 ## 输入与输出
 
 | 字段 | 约束与含义 |
@@ -99,6 +121,7 @@ assert report["witnesses"][0]["instance"] == 1
 | 参数 | 作用 |
 |---|---|
 | `bundle` | UTF-8 JSON 文件，最多 16,000,000 字节，拒绝重复键和非有限数。 |
+| `--deep-minimize` | 递归尝试删减嵌套内容，保持首个失败规则不变。 |
 | `--summary` | 输出一行结论和统计量。 |
 | `--json` | 输出完整报告，默认采用此格式。 |
 | `--version` | 显示版本号。 |

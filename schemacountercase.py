@@ -26,11 +26,19 @@ def choices(s, depth=0):
     for k in ["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"]:
         if k in s:
             v = s[k]
-            out.extend([v - 1, v, v + 1, v - 0.5, v + 0.5])
+            out.extend([v - 1, v, v + 1])
+            if abs(v) < 2**52:
+                out.extend([v - 0.5, v + 0.5])
     for k in ["minLength", "maxLength"]:
         v = s.get(k)
         if isinstance(v, int) and v <= 4096:
             out.extend("x" * n for n in {max(0, v - 1), v, v + 1})
+    # Branches supply examples, but only the complete schemas can admit a witness.
+    for keyword in ("anyOf", "oneOf", "allOf"):
+        for branch in s.get(keyword, [])[:16]:
+            if len(out) >= 2000:
+                return out[:2000]
+            out.extend(choices(branch, depth + 1)[:64])
     props = s.get("properties", {})
     if props and len(props) <= 30:
         opts = {k: choices(t, depth + 1) for k, t in props.items()}
@@ -59,30 +67,46 @@ def choices(s, depth=0):
     return out[:2000]
 
 
-def minimize(instance, old_validator, new_validator):
+def _deletions(value, *, nested, depth=0):
+    """Yield shallow copies, replacing only the branch under consideration."""
+    if not isinstance(value, (dict, list)):
+        return
+    keys = value.keys() if isinstance(value, dict) else range(len(value))
+    for key in keys:
+        candidate = value.copy()
+        del candidate[key]
+        yield candidate
+    if nested and depth < 16:
+        for key in keys:
+            for child in _deletions(value[key], nested=True, depth=depth + 1):
+                candidate = value.copy()
+                candidate[key] = child
+                yield candidate
+
+
+def minimize(instance, old_validator, new_validator, *, deep=False):
     """Greedy deletion witness reduction; never invent a proof."""
 
-    def keeps(v):
-        return old_validator.is_valid(v) and not new_validator.is_valid(v)
+    def failure(value):
+        error = next(new_validator.iter_errors(value), None)
+        if error is None:
+            return None
+        return error.validator, tuple(error.absolute_schema_path)
 
+    original = failure(instance) if deep else None
     value = instance
     budget = 100
-    while budget > 0 and isinstance(value, (dict, list)):
-        candidates = (
-            ({k: v for k, v in value.items() if k != key} for key in value)
-            if isinstance(value, dict)
-            else (value[:i] + value[i + 1 :] for i in range(len(value)))
-        )
-        changed = False
-        for c in candidates:
-            if budget <= 0:
-                break
+    while budget:
+        for candidate in _deletions(value, nested=deep):
             budget -= 1
-            if keeps(c):
-                value = c
-                changed = True
-                break
-        if not changed:
+            if old_validator.is_valid(candidate):
+                reason = failure(candidate)
+                if reason is not None and (not deep or reason == original):
+                    value = candidate
+                    break
+            if budget == 0:
+                return value
+        else:
             break
     return value
 
@@ -116,7 +140,7 @@ def _read_json(text):
     )
 
 
-def audit(b):
+def audit(b, *, deep_minimize=False):
     if not isinstance(b, dict):
         raise ValueError("JSON object required")
     if not {"old", "new"} <= b.keys():
@@ -151,7 +175,7 @@ def audit(b):
                 witness_count += 1
                 if len(w) >= 30:
                     continue
-                reduced = minimize(x, vo, vn)
+                reduced = minimize(x, vo, vn, deep=deep_minimize)
                 reduced_error = next(vn.iter_errors(reduced))
                 w.append(
                     {
@@ -187,13 +211,18 @@ def main(argv=None):
     output = p.add_mutually_exclusive_group()
     output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
     output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
+    p.add_argument(
+        "--deep-minimize",
+        action="store_true",
+        help="Try nested deletions while retaining the first failing schema rule",
+    )
     p.add_argument("bundle", type=Path)
     a = p.parse_args(argv)
     try:
         if a.bundle.stat().st_size > 16_000_000:
             raise ValueError("input exceeds 16 MB")
         b = _read_json(a.bundle.read_text(encoding="utf-8"))
-        r = audit(b)
+        r = audit(b, deep_minimize=a.deep_minimize)
         if a.summary:
             verdict = "PASS" if r["pass"] else "REVIEW"
             print(
